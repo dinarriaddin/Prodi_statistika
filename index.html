@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-1 Statistika - FKDSI UIN A.M. Sangadji Ambon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a1929;
+            --secondary: #1e3a5f;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-top {
+            background: var(--secondary);
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .logo-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--accent);
+            color: var(--primary);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .logo-upload input {
+            display: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav > ul > li > a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 500;
+        }
+
+        nav > ul > li > a:hover,
+        nav > ul > li > a.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 280px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            border: 2px solid var(--accent);
+        }
+
+        nav li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.75rem 1.25rem;
+            display: block;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--light);
+            color: var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .vision-box {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 900px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .vision-box h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .content-card h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .content-card h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Lecturers Grid */
+        .lecturers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .lecturer-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .lecturer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lecturer-photo {
+            width: 100%;
+            height: 300px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lecturer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lecturer-photo.placeholder {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 4rem;
+        }
+
+        .photo-upload {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(212, 175, 55, 0.95);
+            color: var(--primary);
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .photo-upload:hover {
+            background: var(--accent);
+        }
+
+        .photo-upload input {
+            display: none;
+        }
+
+        .lecturer-info {
+            padding: 1.5rem;
+        }
+
+        .lecturer-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .lecturer-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Graduate Profiles */
+        .graduate-profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .profile-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .profile-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Research Areas */
+        .research-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .research-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .research-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: var(--primary);
+            color: white;
+        }
+
+        th {
+            padding: 1rem 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            border-right: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        tbody tr:nth-child(even):hover {
+            background: #f8fafc;
+        }
+
+        .photo-cell {
+            text-align: center;
+            width: 120px;
+        }
+
+        .lecturer-photo-table {
+            width: 100px;
+            height: 120px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lecturer-photo-table img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lecturer-photo-table.placeholder {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .photo-upload-table {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(212, 175, 55, 0.95);
+            color: var(--primary);
+            padding: 0.4rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+        }
+
+        .photo-upload-table:hover {
+            background: var(--accent);
+        }
+
+        .photo-upload-table input {
+            display: none;
+        }
+
+        .jabatan-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .jabatan-lektor-kepala {
+            background: #c0c0c0;
+            color: #000;
+        }
+
+        .jabatan-lektor {
+            background: #cd7f32;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                background: var(--light);
+                margin-top: 0.5rem;
+                box-shadow: none;
+                border: none;
+            }
+
+            .dropdown-menu.show {
+                display: block;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 0.5rem 0.4rem;
+            }
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <span><i class="fas fa-university"></i> Fakultas Komunikasi, Data Sains, dan Informatika (FKDSI) - UIN A.M. Sangadji Ambon</span>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" style="position: relative;">
+                    <img src="https://via.placeholder.com/60" alt="Logo" id="mainLogo">
+                    <label class="logo-upload">
+                        <i class="fas fa-camera"></i>
+                        <input type="file" accept="image/*" onchange="uploadLogo(this)">
+                    </label>
+                    <div class="logo-text">
+                        <h1>S-1 STATISTIKA</h1>
+                        <p>FKDSI UIN A.M. Sangadji Ambon</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#beranda" class="active">Beranda</a></li>
+                        <li>
+                            <a href="#tentang">Tentang Kami <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu">
+                                <a href="#sambutan">Sambutan Ketua</a>
+                                <a href="#sejarah">Sejarah</a>
+                                <a href="#visi">Visi dan Tujuan</a>
+                                <a href="#profil-lulusan">Profil Lulusan</a>
+                                <a href="#struktur">Struktur Organisasi</a>
+                                <a href="#dosen">Dosen Program Studi</a>
+                                <a href="#dosen-tetap">Data Dosen Tetap</a>
+                                <a href="#tenaga">Tenaga Kependidikan</a>
+                                <a href="#sarana">Sarana dan Prasarana</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="#akademik">Akademik <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu">
+                                <a href="#kurikulum">Kurikulum</a>
+                                <a href="#sebaran">Sebaran Mata Kuliah</a>
+                                <a href="#kalender">Kalender Akademik</a>
+                            </div>
+                        </li>
+                        <li><a href="#berita">Berita</a></li>
+                        <li>
+                            <a href="#survey">Survey Kepuasan <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu">
+                                <a href="#survey-mhs">Survey Kepuasan Mahasiswa</a>
+                                <a href="#survey-dsn">Survey Kepuasan Dosen</a>
+                                <a href="#tracer">Tracer Study</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="#data">Data Dukung <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu">
+                                <a href="#k1">Kriteria 1</a>
+                                <a href="#k2">Kriteria 2</a>
+                                <a href="#k3">Kriteria 3</a>
+                                <a href="#k4">Kriteria 4</a>
+                                <a href="#k5">Kriteria 5</a>
+                                <a href="#k6">Kriteria 6</a>
+                                <a href="#k7">Kriteria 7</a>
+                                <a href="#k8">Kriteria 8</a>
+                                <a href="#k9">Kriteria 9</a>
+                            </div>
+                        </li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BERANDA -->
+    <div id="beranda" class="page-content active">
+        <section class="hero">
+            <div class="container">
+                <h2>Program Studi Statistika</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Fakultas Komunikasi, Data Sains, dan Informatika (FKDSI)</p>
+                
+                <div class="vision-box">
+                    <h3><i class="fas fa-eye"></i> Visi Keilmuan</h3>
+                    <p style="font-size: 1.1rem; font-style: italic;">
+                        "Menjadi Program Studi yang profesional dalam mengintegrasikan nilai-nilai keislaman dengan statistika yang berbasis komputasi pada bidang ekonomi, lingkungan dan kesehatan untuk penguatan masyarakat maritim multikultural di kawasan ASEAN Tahun 2032."
+                    </p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>28</h3>
+                        <p>Mahasiswa Aktif</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>5</h3>
+                        <p>Dosen Tetap</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-award"></i>
+                        <h3>2024</h3>
+                        <p>Tahun Berdiri</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3>147</h3>
+                        <p>Total SKS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profil-lulusan">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Profil Lulusan</h2>
+                </div>
+                <div class="graduate-profiles">
+                    <div class="profile-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Data Analyst</h3>
+                        <p>Menghasilkan analis data dengan kemampuan mengumpulkan, cleaning, dan mempelajari kumpulan data untuk membantu memecahkan suatu masalah spesifik</p>
+                    </div>
+                    <div class="profile-card">
+                        <i class="fas fa-flask"></i>
+                        <h3>Peneliti</h3>
+                        <p>Menghasilkan peneliti dengan kemampuan analisis data dan mempelajari kumpulan data untuk membantu memecahkan suatu masalah spesifik</p>
+                    </div>
+                    <div class="profile-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Data Scientist</h3>
+                        <p>Menghasilkan analis data dengan kemampuan menggunakan data untuk memahami dan menjelaskan fenomena di sekitar, dan membantu organisasi membuat keputusan yang lebih baik</p>
+                    </div>
+                    <div class="profile-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Statpreneur</h3>
+                        <p>Menghasilkan wirausahawan yang memanfaatkan kekuatan data untuk membuat bisnisnya lebih cerdas dan efektif</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SAMBUTAN KETUA -->
+    <div id="sambutan" class="page-content">
+        <div class="page-header">
+            <h1>Sambutan Ketua Program Studi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Sambutan Ketua
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Selamat Datang di Program Studi Statistika</h2>
+                    <p>Dengan mengucapkan puji syukur ke hadirat Allah SWT, saya menyambut dengan senang hati kedatangan Anda di website resmi Program Studi Statistika, Fakultas Komunikasi, Data Sains dan Informatika (FKDSI), UIN A.M. Sangadji Ambon.</p>
+                    <p>Program Studi Statistika didirikan pada tahun 2024 berdasarkan SK Direktorat Jenderal Pendidikan Tinggi, Riset, dan Teknologi Nomor 0512/E1/HK.03.00/2024 tanggal 17 Januari 2024. Program studi ini hadir untuk menjawab tantangan ketersediaan sumber daya manusia yang kompeten dalam analisis data, penelitian empiris, dan pengambilan keputusan berbasis bukti.</p>
+                    <p>Sebagai satu-satunya program studi Statistika di Perguruan Tinggi Keagamaan Islam Negeri (PTKIN) di Indonesia Timur, kami memiliki keunikan dalam mengintegrasikan ilmu statistika dengan nilai-nilai keislaman dan kearifan lokal masyarakat maritim multikultural Maluku.</p>
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;">
+                        <p style="margin: 0; font-style: italic;"><strong>"Kami berkomitmen untuk menghasilkan lulusan yang kompeten, berakhlak mulia, dan siap bersaing di era digital."</strong></p>
+                    </div>
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <p style="font-weight: 700; margin: 0;">Dinar Riaddin, M.Pd</p>
+                        <p style="color: #666; font-size: 0.9rem;">Ketua Program Studi Statistika</p>
+                        <p style="color: #666; font-size: 0.9rem;">NIDN: 2009098604</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SEJARAH -->
+    <div id="sejarah" class="page-content">
+        <div class="page-header">
+            <h1>Sejarah Program Studi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Sejarah
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Sejarah Pendirian</h2>
+                    <p>Program Studi Statistika UIN A.M. Sangadji Ambon resmi didirikan berdasarkan SK Direktorat Jenderal Pendidikan Tinggi, Riset, dan Teknologi Nomor 0512/E1/HK.03.00/2024 tanggal 17 Januari 2024 dan mulai menerima mahasiswa pada tahun akademik 2024/2025.</p>
+                    
+                    <h3>Latar Belakang Pendirian</h3>
+                    <p>Pendirian PS Statistika dilatarbelakangi oleh kebutuhan mendesak akan tenaga ahli statistika di era digital khususnya di wilayah Indonesia Timur. Program studi ini hadir untuk menjawab tantangan ketersediaan sumber daya manusia yang kompeten dalam analisis data, penelitian empiris, dan pengambilan keputusan berbasis bukti, baik untuk kebutuhan pemerintahan, industri, maupun lembaga penelitian dan pendidikan.</p>
+                    
+                    <h3>Perkembangan</h3>
+                    <ul style="margin-left: 2rem; margin-bottom: 1.5rem;">
+                        <li><strong>2024:</strong> Pendirian Program Studi Statistika dan penerimaan mahasiswa pertama</li>
+                        <li><strong>2025:</strong> Terakreditasi Minimum (Baik) berdasarkan SK 019/SK/LAMSAMA/Akred-M/S/V/2025</li>
+                        <li><strong>2025:</strong> Pengembangan kerjasama dengan berbagai institusi</li>
+                    </ul>
+                    
+                    <p>Kini Program Studi Statistika terus berkembang dan berkomitmen untuk menjadi pusat unggulan dalam pendidikan dan penelitian statistika yang berbasis komputasi dan terintegrasi nilai-nilai keislaman.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VISI DAN TUJUAN -->
+    <div id="visi" class="page-content">
+        <div class="page-header">
+            <h1>Visi, Misi, dan Tujuan</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Visi dan Tujuan
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Visi</h2>
+                    <p style="padding: 1.5rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 8px; font-style: italic; text-align: center; font-size: 1.1rem;">
+                        "Menjadi Program Studi yang profesional dalam pengintegrasian nilai-nilai keislaman dengan statistika yang berbasis komputasi pada bidang ekonomi, lingkungan dan kesehatan untuk penguatan masyarakat maritim multikultural di kawasan ASEAN Tahun 2032."
+                    </p>
+                    
+                    <h2 style="margin-top: 2rem;">Misi</h2>
+                    <ol style="margin-left: 2rem;">
+                        <li>Menyelenggarakan lembaga pendidikan statistika yang profesional dan terintegrasi dengan nilai-nilai keislaman serta teknologi komputasi yang berbasis kemaritiman untuk menghasilkan lulusan yang unggul dan berdaya saing</li>
+                        <li>Melaksanakan penelitian dan pengembangan di bidang statistika yang terintegrasi dengan nilai-nilai keislaman dan teknologi komputasi yang berfokus pada bidang ekonomi, lingkungan, dan kesehatan masyarakat maritim</li>
+                        <li>Menerapkan hasil kajian statistika dalam pengabdian kepada masyarakat maritim multikultural dengan pendekatan yang islami untuk meningkatkan kesejahteraan dan kualitas hidup masyarakat maritim</li>
+                        <li>Membangun dan memperkuat jejaring kerja sama dengan berbagai institusi pendidikan, pemerintah, dan swasta di tingkat lokal, nasional, dan kawasan ASEAN untuk pengembangan ilmu statistika yang terintegrasi dengan nilai-nilai keislaman</li>
+                    </ol>
+
+                    <h2 style="margin-top: 2rem;">Tujuan</h2>
+                    <ul style="margin-left: 2rem;">
+                        <li>Pengembangan Kualitas akademik yang berperseptif multikultural</li>
+                        <li>Penguatan dan Peningkatan Kapasitas dan Kapabilitas Kelembagaan</li>
+                        <li>Pengembangan Jejaring hubungan kelembagaan pada level regional, nasional dan internasional</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- STRUKTUR ORGANISASI -->
+    <div id="struktur" class="page-content">
+        <div class="page-header">
+            <h1>Struktur Organisasi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Struktur Organisasi
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Struktur Organisasi Program Studi</h2>
+                    <div style="background: #f8fafc; padding: 2rem; border-radius: 8px; text-align: center; margin: 2rem 0;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="background: var(--primary); color: white; padding: 1rem; border-radius: 8px; display: inline-block; min-width: 300px;">
+                                <strong>Ketua Program Studi</strong><br>
+                                <small>Dinar Riaddin, M.Pd</small>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 700px; margin: 0 auto;">
+                            <div style="background: var(--accent); color: var(--primary); padding: 1rem; border-radius: 8px;">
+                                <strong>Sekretaris</strong><br>
+                                <small>Gamar Assagaf, M.Pd</small>
+                            </div>
+                            <div style="background: var(--accent); color: var(--primary); padding: 1rem; border-radius: 8px;">
+                                <strong>Gugus Mutu</strong><br>
+                                <small>Nani Sukartini Sangkala, M.Si</small>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <div style="background: var(--secondary); color: white; padding: 1rem; border-radius: 8px; display: inline-block; min-width: 300px;">
+                                <strong>Dosen Program Studi</strong><br>
+                                <small>5 Dosen Tetap</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DOSEN (Card View) -->
+    <div id="dosen" class="page-content">
+        <div class="page-header">
+            <h1>Dosen Program Studi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Dosen Program Studi
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Profil Dosen</h2>
+                    <p>Program Studi Statistika didukung oleh 5 dosen tetap yang memiliki kualifikasi akademik minimal S2 dengan latar belakang keilmuan yang relevan.</p>
+                    
+                    <div class="lecturers-grid" style="margin-top: 2rem;">
+                        <!-- Ketua Prodi -->
+                        <div class="lecturer-card">
+                            <div class="lecturer-photo placeholder" id="dosen1-photo">
+                                <i class="fas fa-user-tie"></i>
+                                <label class="photo-upload">
+                                    <i class="fas fa-camera"></i> Upload Foto
+                                    <input type="file" accept="image/*" onchange="uploadPhoto(this, 'dosen1-photo')">
+                                </label>
+                            </div>
+                            <div class="lecturer-info">
+                                <h3>Dinar Riaddin, M.Pd</h3>
+                                <p><i class="fas fa-certificate"></i> Ketua Program Studi</p>
+                                <p><i class="fas fa-id-card"></i> NIDN: 2009098604</p>
+                                <p><i class="fas fa-graduation-cap"></i> Statistika Pendidikan</p>
+                            </div>
+                        </div>
+
+                        <!-- Sekretaris -->
+                        <div class="lecturer-card">
+                            <div class="lecturer-photo placeholder" id="dosen2-photo">
+                                <i class="fas fa-user"></i>
+                                <label class="photo-upload">
+                                    <i class="fas fa-camera"></i> Upload Foto
+                                    <input type="file" accept="image/*" onchange="uploadPhoto(this, 'dosen2-photo')">
+                                </label>
+                            </div>
+                            <div class="lecturer-info">
+                                <h3>Yuli Hastuti, M.Si</h3>
+                                <p><i class="fas fa-certificate"></i> Sekretaris Program Studi</p>
+                                <p><i class="fas fa-id-card"></i> NIDN: 0914078803</p>
+                                <p><i class="fas fa-graduation-cap"></i> Statistika Terapan</p>
+                            </div>
+                        </div>
+
+                        <!-- Dosen 3 -->
+                        <div class="lecturer-card">
+                            <div class="lecturer-photo placeholder" id="dosen3-photo">
+                                <i class="fas fa-user"></i>
+                                <label class="photo-upload">
+                                    <i class="fas fa-camera"></i> Upload Foto
+                                    <input type="file" accept="image/*" onchange="uploadPhoto(this, 'dosen3-photo')">
+                                </label>
+                            </div>
+                            <div class="lecturer-info">
+                                <h3>Djaffar Lessy, M.Si, Ph.D</h3>
+                                <p><i class="fas fa-certificate"></i> Dosen</p>
+                                <p><i class="fas fa-id-card"></i> NIDN: 20052097901</p>
+                                <p><i class="fas fa-graduation-cap"></i> Statistika Terapan</p>
+                            </div>
+                        </div>
+
+                        <!-- Dosen 4 -->
+                        <div class="lecturer-card">
+                            <div class="lecturer-photo placeholder" id="dosen4-photo">
+                                <i class="fas fa-user"></i>
+                                <label class="photo-upload">
+                                    <i class="fas fa-camera"></i> Upload Foto
+                                    <input type="file" accept="image/*" onchange="uploadPhoto(this, 'dosen4-photo')">
+                                </label>
+                            </div>
+                            <div class="lecturer-info">
+                                <h3>Dr. Mariana, M.Si</h3>
+                                <p><i class="fas fa-certificate"></i> Dosen</p>
+                                <p><i class="fas fa-id-card"></i> NIDN: 2018048101</p>
+                                <p><i class="fas fa-graduation-cap"></i> Statistika Terapan</p>
+                            </div>
+                        </div>
+
+                        <!-- Dosen 5 -->
+                        <div class="lecturer-card">
+                            <div class="lecturer-photo placeholder" id="dosen5-photo">
+                                <i class="fas fa-user"></i>
+                                <label class="photo-upload">
+                                    <i class="fas fa-camera"></i> Upload Foto
+                                    <input type="file" accept="image/*" onchange="uploadPhoto(this, 'dosen5-photo')">
+                                </label>
+                            </div>
+                            <div class="lecturer-info">
+                                <h3>Nani Sukartini Sangkala, M.Si</h3>
+                                <p><i class="fas fa-certificate"></i> Gugus Mutu Program Studi</p>
+                                <p><i class="fas fa-id-card"></i> NIDN: 2028118801</p>
+                                <p><i class="fas fa-graduation-cap"></i> Teori Statistika dan Matematika</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DOSEN TETAP (Table View from webok1.html) -->
+    <div id="dosen-tetap" class="page-content">
+        <div class="page-header">
+            <h1>Dosen Tetap Program Studi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Data Dosen Tetap
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Data Dosen Tetap Program Studi Statistika</h2>
+                    <p style="margin-bottom: 1.5rem; color: #666;">
+                        Berikut adalah daftar dosen tetap yang bertugas di Program Studi Statistika Fakultas Komunikasi, Data Sains, dan Informatika (FKDSI) UIN A.M. Sangadji Ambon berdasarkan Laporan Evaluasi Diri (LED) tahun 2025.
+                    </p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="text-align: center;">No</th>
+                                    <th style="text-align: center;">Foto</th>
+                                    <th>Nama Dosen</th>
+                                    <th>NIP/NIDN/NUPTK</th>
+                                    <th>Jabatan Akademik</th>
+                                    <th>Pendidikan<br><small>S1, S2, S3</small></th>
+                                    <th>Bidang Keahlian</th>
+                                    <th>Sertifikat Pendidik Profesional</th>
+                                    <th>Mata Kuliah yang Diampu pada PS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dosen 1 -->
+                                <tr>
+                                    <td style="text-align: center;">1</td>
+                                    <td class="photo-cell">
+                                        <div class="lecturer-photo-table placeholder" id="table-dosen1-photo">
+                                            <i class="fas fa-user-tie"></i>
+                                            <label class="photo-upload-table">
+                                                <i class="fas fa-camera"></i> Upload
+                                                <input type="file" accept="image/*" onchange="uploadPhoto(this, 'table-dosen1-photo')">
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><strong>Dinar Riaddin, M.Pd</strong><br><small style="color: var(--accent);">Ketua Program Studi</small></td>
+                                    <td>NIDN: 2009098604</td>
+                                    <td><span class="jabatan-badge jabatan-lektor">Lektor</span></td>
+                                    <td>
+                                        <strong>S1:</strong> Pendidikan Matematika<br>
+                                        <strong>S2:</strong> Magister Pendidikan
+                                    </td>
+                                    <td>Statistika Pendidikan</td>
+                                    <td style="text-align: center;"><i class="fas fa-check-circle" style="color: green;"></i> Ada</td>
+                                    <td>
+                                        • Statistika Inferensia<br>
+                                        • Metode Penelitian<br>
+                                        • Statistika Komputasi
+                                    </td>
+                                </tr>
+
+                                <!-- Dosen 2 -->
+                                <tr>
+                                    <td style="text-align: center;">2</td>
+                                    <td class="photo-cell">
+                                        <div class="lecturer-photo-table placeholder" id="table-dosen2-photo">
+                                            <i class="fas fa-user"></i>
+                                            <label class="photo-upload-table">
+                                                <i class="fas fa-camera"></i> Upload
+                                                <input type="file" accept="image/*" onchange="uploadPhoto(this, 'table-dosen2-photo')">
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><strong>Yuli Hastuti, M.Si</strong><br><small style="color: var(--accent);">Sekretaris Program Studi</small></td>
+                                    <td>NIDN: 0914078803</td>
+                                    <td><span class="jabatan-badge jabatan-lektor">Lektor</span></td>
+                                    <td>
+                                        <strong>S1:</strong> Statistika<br>
+                                        <strong>S2:</strong> Magister Statistika
+                                    </td>
+                                    <td>Statistika Terapan</td>
+                                    <td style="text-align: center;"><i class="fas fa-check-circle" style="color: green;"></i> Ada</td>
+                                    <td>
+                                        • Statistika Deskriptif<br>
+                                        • Analisis Regresi<br>
+                                        • Praktikum Statistika
+                                    </td>
+                                </tr>
+
+                                <!-- Dosen 3 -->
+                                <tr>
+                                    <td style="text-align: center;">3</td>
+                                    <td class="photo-cell">
+                                        <div class="lecturer-photo-table placeholder" id="table-dosen3-photo">
+                                            <i class="fas fa-user"></i>
+                                            <label class="photo-upload-table">
+                                                <i class="fas fa-camera"></i> Upload
+                                                <input type="file" accept="image/*" onchange="uploadPhoto(this, 'table-dosen3-photo')">
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><strong>Djaffar Lessy, M.Si, Ph.D</strong></td>
+                                    <td>NIDN: 20052097901</td>
+                                    <td><span class="jabatan-badge jabatan-lektor-kepala">Lektor Kepala</span></td>
+                                    <td>
+                                        <strong>S1:</strong> Matematika<br>
+                                        <strong>S2:</strong> Magister Statistika<br>
+                                        <strong>S3:</strong> Doktor Statistika
+                                    </td>
+                                    <td>Statistika Terapan</td>
+                                    <td style="text-align: center;"><i class="fas fa-check-circle" style="color: green;"></i> Ada</td>
+                                    <td>
+                                        • Probabilitas<br>
+                                        • Statistika Multivariat<br>
+                                        • Pemodelan Statistika
+                                    </td>
+                                </tr>
+
+                                <!-- Dosen 4 -->
+                                <tr>
+                                    <td style="text-align: center;">4</td>
+                                    <td class="photo-cell">
+                                        <div class="lecturer-photo-table placeholder" id="table-dosen4-photo">
+                                            <i class="fas fa-user"></i>
+                                            <label class="photo-upload-table">
+                                                <i class="fas fa-camera"></i> Upload
+                                                <input type="file" accept="image/*" onchange="uploadPhoto(this, 'table-dosen4-photo')">
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><strong>Dr. Mariana, M.Si</strong></td>
+                                    <td>NIDN: 2018048101</td>
+                                    <td><span class="jabatan-badge jabatan-lektor">Lektor</span></td>
+                                    <td>
+                                        <strong>S1:</strong> Statistika<br>
+                                        <strong>S2:</strong> Magister Statistika<br>
+                                        <strong>S3:</strong> Doktor Statistika
+                                    </td>
+                                    <td>Statistika Terapan</td>
+                                    <td style="text-align: center;"><i class="fas fa-check-circle" style="color: green;"></i> Ada</td>
+                                    <td>
+                                        • Statistika Matematika<br>
+                                        • Analisis Varians<br>
+                                        • Statistika Nonparametrik
+                                    </td>
+                                </tr>
+
+                                <!-- Dosen 5 -->
+                                <tr>
+                                    <td style="text-align: center;">5</td>
+                                    <td class="photo-cell">
+                                        <div class="lecturer-photo-table placeholder" id="table-dosen5-photo">
+                                            <i class="fas fa-user"></i>
+                                            <label class="photo-upload-table">
+                                                <i class="fas fa-camera"></i> Upload
+                                                <input type="file" accept="image/*" onchange="uploadPhoto(this, 'table-dosen5-photo')">
+                                            </label>
+                                        </div>
+                                    </td>
+                                    <td><strong>Nani Sukartini Sangkala, M.Si</strong><br><small style="color: var(--accent);">Gugus Mutu Program Studi</small></td>
+                                    <td>NIDN: 2028118801</td>
+                                    <td><span class="jabatan-badge jabatan-lektor">Lektor</span></td>
+                                    <td>
+                                        <strong>S1:</strong> Matematika<br>
+                                        <strong>S2:</strong> Magister Statistika
+                                    </td>
+                                    <td>Teori Statistika dan Matematika</td>
+                                    <td style="text-align: center;"><i class="fas fa-check-circle" style="color: green;"></i> Ada</td>
+                                    <td>
+                                        • Aljabar Linear<br>
+                                        • Kalkulus<br>
+                                        • Teori Peluang
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-info-circle"></i> Keterangan:</h4>
+                        <ul style="margin-left: 1.5rem; color: #666;">
+                            <li>Total Dosen Tetap: <strong>5 orang</strong></li>
+                            <li>Kualifikasi Akademik: <strong>2 Doktor (40%), 3 Magister (60%)</strong></li>
+                            <li>Jabatan Akademik: <strong>1 Lektor Kepala (20%), 4 Lektor (80%)</strong></li>
+                            <li>Seluruh dosen memiliki <strong>Sertifikat Pendidik Profesional</strong></li>
+                            <li>Rasio Mahasiswa terhadap Dosen: <strong>28:5 = 5,6:1</strong></li>
+                            <li>Semua dosen aktif melaksanakan Tridharma Perguruan Tinggi (Pendidikan, Penelitian, Pengabdian)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TENAGA KEPENDIDIKAN -->
+    <div id="tenaga" class="page-content">
+        <div class="page-header">
+            <h1>Tenaga Kependidikan</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Tenaga Kependidikan
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Profil Tenaga Kependidikan</h2>
+                    <p>Tenaga kependidikan Program Studi Statistika terdiri dari staf administrasi dan laboratorium yang profesional dan berkomitmen untuk mendukung kelancaran kegiatan akademik.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Jabatan</th>
+                                <th>Pendidikan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Ahmad Salatalohy, M.Pd</td>
+                                <td>Administrator</td>
+                                <td>S2</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Muh. Said Wattimury, S.Kom</td>
+                                <td>Operator</td>
+                                <td>S1</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Hasdi Litiloly, M.Pd</td>
+                                <td>Operator</td>
+                                <td>S2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Tugas dan Fungsi</h3>
+                    <ul>
+                        <li>Melayani administrasi akademik mahasiswa</li>
+                        <li>Mengelola administrasi dosen dan program studi</li>
+                        <li>Mendukung kegiatan laboratorium statistika</li>
+                        <li>Mengelola arsip dan dokumentasi program studi</li>
+                        <li>Memberikan pelayanan informasi kepada mahasiswa dan masyarakat</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SARANA DAN PRASARANA -->
+    <div id="sarana" class="page-content">
+        <div class="page-header">
+            <h1>Sarana dan Prasarana</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#tentang">Tentang Kami</a>
+                    <span>/</span>
+                    Sarana dan Prasarana
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Fasilitas Program Studi</h2>
+                    <p>Program Studi Statistika dilengkapi dengan berbagai fasilitas untuk mendukung kegiatan pembelajaran dan penelitian:</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-desktop" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Laboratorium Komputer</h3>
+                            <p style="color: #666; font-size: 0.9rem;">Dilengkapi dengan software statistika terkini (SPSS, R, Python, Minitab, Stata)</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-book" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Perpustakaan</h3>
+                            <p style="color: #666; font-size: 0.9rem;">Koleksi buku dan jurnal statistika</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-chalkboard-teacher" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>Ruang Kuliah</h3>
+                            <p style="color: #666; font-size: 0.9rem;">Ruang ber-AC dengan fasilitas multimedia dan proyektor LCD</p>
+                        </div>
+                        <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-wifi" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                            <h3>WiFi</h3>
+                            <p style="color: #666; font-size: 0.9rem;">Akses internet kecepatan tinggi di seluruh area kampus</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Peralatan Laboratorium</h3>
+                    <ul>
+                        <li>Interactive flat panel untuk pembelajaran interaktif</li>
+                        <li>Komputer dengan spesifikasi tinggi untuk analisis data</li>
+                        <li>Software statistika berlisensi (SPSS, R, Python, Stata, MATLAB)</li>
+                        <li>Printer dan perangkat pendukung lainnya</li>
+                        <li>Jaringan LAN dan internet yang stabil</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- KURIKULUM -->
+    <div id="kurikulum" class="page-content">
+        <div class="page-header">
+            <h1>Kurikulum</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#akademik">Akademik</a>
+                    <span>/</span>
+                    Kurikulum
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Kurikulum Program Studi Statistika</h2>
+                    <p>Kurikulum Program Studi Statistika dirancang dengan mengacu pada KKNI Level 6 dan Standar Nasional Pendidikan Tinggi dengan pendekatan Outcome-Based Education (OBE) dan Merdeka Belajar Kampus Merdeka (MBKM). Total beban studi adalah 147 SKS yang dapat ditempuh dalam 8 semester.</p>
+                    
+                    <h3>Struktur Kurikulum</h3>
+                    <ul>
+                        <li><strong>Mata Kuliah Wajib Nasional:</strong> 10 SKS</li>
+                        <li><strong>Mata Kuliah Wajib Institusi (Keislaman):</strong> 9 SKS</li>
+                        <li><strong>Mata Kuliah Wajib Program Studi:</strong> 95 SKS</li>
+                        <li><strong>Mata Kuliah Pilihan:</strong> 33 SKS</li>
+                    </ul>
+
+                    <h3>Mata Kuliah Utama</h3>
+                    <ul>
+                        <li>Statistika Matematika I & II</li>
+                        <li>Probabilitas I & II</li>
+                        <li>Statistika Inferensia I & II</li>
+                        <li>Regresi dan Korelasi</li>
+                        <li>Analisis Varians</li>
+                        <li>Statistika Multivariat</li>
+                        <li>Statistika Komputasi</li>
+                        <li>Pemodelan Statistika</li>
+                        <li>Statistika Bayesian</li>
+                        <li>Data Mining dan Machine Learning</li>
+                        <li>Big Data Analytics</li>
+                    </ul>
+
+                    <h3>Bidang Peminatan</h3>
+                    <p>Mahasiswa dapat memilih mata kuliah pilihan yang berfokus pada:</p>
+                    <ul>
+                        <li>Statistika Ekonomi dan Ekonometrika</li>
+                        <li>Statistika Lingkungan dan Analisis Spasial</li>
+                        <li>Biostatistika dan Statistika Kesehatan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SEBARAN MATA KULIAH -->
+    <div id="sebaran" class="page-content">
+        <div class="page-header">
+            <h1>Sebaran Mata Kuliah</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#akademik">Akademik</a>
+                    <span>/</span>
+                    Sebaran Mata Kuliah
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Distribusi Mata Kuliah per Semester</h2>
+                    
+                    <h3>Semester 1 (18 SKS)</h3>
+                    <ul>
+                        <li>Aljabar Linear Elementer (3 SKS)</li>
+                        <li>Kalkulus I (3 SKS)</li>
+                        <li>Pengantar Statistika (3 SKS)</li>
+                        <li>Algoritma dan Pemrograman (3 SKS)</li>
+                        <li>Bahasa Inggris (2 SKS)</li>
+                        <li>Pendidikan Agama Islam (2 SKS)</li>
+                        <li>Pancasila (2 SKS)</li>
+                    </ul>
+
+                    <h3>Semester 2 (20 SKS)</h3>
+                    <ul>
+                        <li>Kalkulus II (3 SKS)</li>
+                        <li>Statistika Deskriptif (3 SKS)</li>
+                        <li>Probabilitas I (3 SKS)</li>
+                        <li>Basis Data (3 SKS)</li>
+                        <li>Bahasa Arab (2 SKS)</li>
+                        <li>Kewarganegaraan (2 SKS)</li>
+                        <li>Pengembangan Kepribadian (2 SKS)</li>
+                        <li>Statistika Komputasi I (2 SKS)</li>
+                    </ul>
+
+                    <h3>Semester 3 (21 SKS)</h3>
+                    <ul>
+                        <li>Statistika Matematika I (3 SKS)</li>
+                        <li>Probabilitas II (3 SKS)</li>
+                        <li>Statistika Komputasi II (3 SKS)</li>
+                        <li>Metode Penelitian (3 SKS)</li>
+                        <li>Statistika Inferensia I (3 SKS)</li>
+                        <li>Pemrograman R (3 SKS)</li>
+                        <li>Bahasa Indonesia (3 SKS)</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem; color: #666;"><em>* Untuk informasi lengkap sebaran mata kuliah semua semester, silakan hubungi bagian akademik.</em></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- KALENDER AKADEMIK -->
+    <div id="kalender" class="page-content">
+        <div class="page-header">
+            <h1>Kalender Akademik</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#akademik">Akademik</a>
+                    <span>/</span>
+                    Kalender Akademik
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Kalender Akademik Tahun 2025/2026</h2>
+                    
+                    <h3>Semester Ganjil 2025/2026</h3>
+                    <ul>
+                        <li><strong>Pendaftaran Ulang:</strong> 1-15 September 2025</li>
+                        <li><strong>Perkuliahan:</strong> 18 September 2025 - 31 Januari 2026</li>
+                        <li><strong>UTS:</strong> 13-17 Oktober 2025</li>
+                        <li><strong>UAS:</strong> 26 Januari - 6 Februari 2026</li>
+                        <li><strong>Libur Semester:</strong> 2-13 Februari 2026</li>
+                    </ul>
+
+                    <h3>Semester Genap 2025/2026</h3>
+                    <ul>
+                        <li><strong>Pendaftaran Ulang:</strong> 16-28 Februari 2026</li>
+                        <li><strong>Perkuliahan:</strong> 2 Maret - 25 Juli 2026</li>
+                        <li><strong>UTS:</strong> 20-24 April 2026</li>
+                        <li><strong>UAS:</strong> 13-24 Juli 2026</li>
+                        <li><strong>Libur Semester:</strong> 27 Juli - 7 Agustus 2026</li>
+                    </ul>
+
+                    <h3>Hari Libur Nasional</h3>
+                    <ul>
+                        <li>Tahun Baru 2026: 1 Januari 2026</li>
+                        <li>Tahun Baru Imlek: 17 Februari 2026</li>
+                        <li>Hari Raya Nyepi: 29 Maret 2026</li>
+                        <li>Wafat Isa Almasih: 3 April 2026</li>
+                        <li>Hari Buruh: 1 Mei 2026</li>
+                        <li>Kenaikan Isa Almasih: 14 Mei 2026</li>
+                        <li>Idul Fitri 1447 H: 20-21 April 2026</li>
+                        <li>Idul Adha 1447 H: 27 Mei 2026</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SURVEY KEPUASAN MAHASISWA -->
+    <div id="survey-mhs" class="page-content">
+        <div class="page-header">
+            <h1>Survey Kepuasan Mahasiswa</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#survey">Survey Kepuasan</a>
+                    <span>/</span>
+                    Survey Mahasiswa
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Survey Evaluasi oleh Mahasiswa</h2>
+                    <p>Program Studi Statistika berkomitmen untuk terus meningkatkan kualitas layanan akademik. Untuk itu, kami membuka kesempatan bagi mahasiswa untuk memberikan evaluasi dan masukan melalui survey kepuasan.</p>
+                    
+                    <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2rem; border-radius: 8px; margin: 2rem 0; text-align: center;">
+                        <h3 style="margin-bottom: 1rem; color: var(--accent);">Aspek yang Dievaluasi</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: left;">
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Kualitas Pembelajaran</div>
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Fasilitas Laboratorium</div>
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Pelayanan Administrasi</div>
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Kompetensi Dosen</div>
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Sarana Prasarana</div>
+                            <div><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Sistem Informasi</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#" class="btn" style="display: inline-block; background: var(--accent); color: var(--primary); padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                            <i class="fas fa-poll" style="margin-right: 0.5rem;"></i> Isi Survey
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SURVEY KEPUASAN DOSEN -->
+    <div id="survey-dsn" class="page-content">
+        <div class="page-header">
+            <h1>Survey Kepuasan Dosen</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#survey">Survey Kepuasan</a>
+                    <span>/</span>
+                    Survey Dosen
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Survey Evaluasi oleh Dosen</h2>
+                    <p>Untuk meningkatkan kualitas tata kelola program studi, kami mengundang Bapak/Ibu dosen untuk memberikan evaluasi dan masukan melalui survey kepuasan dosen.</p>
+                    
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Aspek yang Dievaluasi</h3>
+                    <ul>
+                        <li>Kualitas manajemen program studi</li>
+                        <li>Dukungan fasilitas pengajaran dan penelitian</li>
+                        <li>Sistem administrasi dan birokrasi</li>
+                        <li>Pengembangan karir dan kompetensi dosen</li>
+                        <li>Kesejahteraan dosen</li>
+                        <li>Kerjasama dan komunikasi internal</li>
+                    </ul>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#" class="btn" style="display: inline-block; background: var(--accent); color: var(--primary); padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                            <i class="fas fa-poll" style="margin-right: 0.5rem;"></i> Isi Survey Dosen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TRACER STUDY -->
+    <div id="tracer" class="page-content">
+        <div class="page-header">
+            <h1>Tracer Study</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#survey">Survey Kepuasan</a>
+                    <span>/</span>
+                    Tracer Study
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Penelusuran Alumni</h2>
+                    <p>Tracer Study adalah kegiatan penelusuran alumni untuk mengetahui perkembangan karir dan kontribusi lulusan Program Studi Statistika di masyarakat.</p>
+                    
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Tujuan Tracer Study</h3>
+                    <ul>
+                        <li>Mengetahui waktu tunggu lulusan untuk mendapatkan pekerjaan pertama</li>
+                        <li>Mengetahui jenis pekerjaan dan sektor employment lulusan</li>
+                        <li>Mengetahui tingkat kesesuaian bidang pekerjaan dengan kompetensi yang diperoleh</li>
+                        <li>Mengetahui tingkat kepuasan pengguna lulusan</li>
+                        <li>Mendapatkan masukan untuk pengembangan kurikulum</li>
+                    </ul>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Untuk Alumni</h3>
+                    <p>Kepada para alumni Program Studi Statistika, kami mengundang untuk berpartisipasi dalam tracer study dengan mengisi kuesioner yang tersedia.</p>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#" class="btn" style="display: inline-block; background: var(--accent); color: var(--primary); padding: 1rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600;">
+                            <i class="fas fa-user-graduate" style="margin-right: 0.5rem;"></i> Isi Tracer Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DATA DUKUNG - Kriteria 1-9 -->
+    <!-- Kriteria 1 -->
+    <div id="k1" class="page-content">
+        <div class="page-header">
+            <h1>Kriteria 1: Visi, Misi, Tujuan dan Strategi</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    <a href="#data">Data Dukung</a>
+                    <span>/</span>
+                    Kriteria 1
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Dokumen Pendukung Akreditasi</h2>
+                    <h3>Kriteria 1: Visi, Misi, Tujuan dan Strategi</h3>
+                    
+                    <p>Kriteria ini menilai kesesuaian dan keterkaitan antara visi, misi, tujuan dan strategi program studi dalam menghasilkan lulusan yang berkualitas.</p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary);">Dokumen Tersedia:</h3>
+                    <ul>
+                        <li>Dokumen Visi, Misi, Tujuan dan Strategi (VMTS) Program Studi</li>
+                        <li>Dokumen Roadmap Pengembangan Program Studi</li>
+                        <li>Dokumen Rencana Strategis (Renstra) Program Studi</li>
+                        <li>Dokumen Rencana Operasional (Renop) Program Studi</li>
+                        <li>Notulensi Rapat Penyusunan dan Evaluasi VMTS</li>
+                        <li>Dokumen Sosialisasi VMTS kepada Stakeholder</li>
+                    </ul>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border-radius: 8px;">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-download" style="color: var(--accent); margin-right: 0.5rem;"></i> Download Dokumen</h4>
+                        <ul style="list-style: none; margin: 0;">
+                            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf" style="margin-right: 0.5rem;"></i> Dokumen VMTS.pdf</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf" style="margin-right: 0.5rem;"></i> Roadmap Prodi.pdf</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: var(--accent); text-decoration: none;"><i class="fas fa-file-pdf" style="margin-right: 0.5rem;"></i> Renstra 2024-2028.pdf</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Placeholder untuk Kriteria 2-9 -->
+    <div id="k2" class="page-content">
+        <div class="page-header">
+            <h1>Kriteria 2: Tata Pamong, Tata Kelola, dan Kerjasama</h1>
+            <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 2</div></div>
+        </div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait tata pamong, tata kelola, dan kerjasama program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k3" class="page-content">
+        <div class="page-header"><h1>Kriteria 3: Mahasiswa</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 3</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait mahasiswa program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k4" class="page-content">
+        <div class="page-header"><h1>Kriteria 4: Sumber Daya Manusia</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 4</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait sumber daya manusia program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k5" class="page-content">
+        <div class="page-header"><h1>Kriteria 5: Keuangan, Sarana dan Prasarana</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 5</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait keuangan, sarana dan prasarana program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k6" class="page-content">
+        <div class="page-header"><h1>Kriteria 6: Pendidikan</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 6</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait pendidikan program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k7" class="page-content">
+        <div class="page-header"><h1>Kriteria 7: Penelitian</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 7</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait penelitian program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k8" class="page-content">
+        <div class="page-header"><h1>Kriteria 8: Pengabdian kepada Masyarakat</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 8</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait pengabdian kepada masyarakat program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <div id="k9" class="page-content">
+        <div class="page-header"><h1>Kriteria 9: Luaran dan Capaian Tridharma</h1>
+        <div class="breadcrumb"><div class="container"><a href="#beranda">Beranda</a><span>/</span><a href="#data">Data Dukung</a><span>/</span>Kriteria 9</div></div></div>
+        <section><div class="container"><div class="content-card">
+            <h2>Dokumen Pendukung</h2>
+            <p>Dokumen-dokumen terkait luaran dan capaian tridharma program studi.</p>
+            <div style="margin-top: 2rem; padding: 2rem; background: #f8fafc; border-radius: 8px; text-align: center;">
+                <i class="fas fa-folder-open" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <p>Dokumen dalam proses upload</p>
+            </div>
+        </div></div></section>
+    </div>
+
+    <!-- BERITA -->
+    <div id="berita" class="page-content">
+        <div class="page-header">
+            <h1>Berita</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    Berita
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Berita Terkini</h2>
+                    <p>Halaman berita dalam pengembangan.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- KONTAK -->
+    <div id="kontak" class="page-content">
+        <div class="page-header">
+            <h1>Kontak</h1>
+            <div class="breadcrumb">
+                <div class="container">
+                    <a href="#beranda">Beranda</a>
+                    <span>/</span>
+                    Kontak
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="content-card">
+                    <h2>Hubungi Kami</h2>
+                    <p><strong>Program Studi Statistika</strong><br>
+                    Fakultas Komunikasi, Data Sains, dan Informatika (FKDSI)<br>
+                    UIN A.M. Sangadji Ambon</p>
+                    
+                    <p style="margin-top: 1.5rem;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--accent); margin-right: 0.5rem;"></i>
+                        Jl. Dr. H. Tharmizi Taher, Batu Merah Atas, Kecamatan Sirimau, Kota Ambon, Provinsi Maluku
+                    </p>
+                    <p>
+                        <i class="fas fa-phone" style="color: var(--accent); margin-right: 0.5rem;"></i>
+                        +62 852-5526-0620
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope" style="color: var(--accent); margin-right: 0.5rem;"></i>
+                        prodistatistika@iainambon.ac.id
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Program Studi Statistika</h3>
+                    <p>Fakultas Komunikasi, Data Sains, dan Informatika (FKDSI)<br>UIN A.M. Sangadji Ambon</p>
+                    <p>Terakreditasi Baik<br>SK: 019/SK/LAMSAMA/Akred-M/S/V/2025</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <p><a href="#tentang">Tentang Kami</a></p>
+                    <p><a href="#dosen">Dosen</a></p>
+                    <p><a href="#kurikulum">Kurikulum</a></p>
+                    <p><a href="#data">Data Dukung</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Sistem Informasi</h3>
+                    <p><a href="https://siakad.iainambon.ac.id" target="_blank">SIAKAD</a></p>
+                    <p><a href="#">E-Learning</a></p>
+                    <p><a href="#">Repository</a></p>
+                    <p><a href="#">E-Journal</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Program Studi Statistika FKDSI UIN A.M. Sangadji Ambon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Button -->
+    <div class="admin-panel" onclick="openAdminModal()">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAdminModal()">&times;</span>
+            <h3>Panel Admin</h3>
+            <p>Kelola upload foto dan logo melalui tombol upload yang tersedia di setiap kartu dosen dan logo institusi.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                <i class="fas fa-info-circle"></i> Foto yang diupload akan tersimpan di browser lokal (localStorage)
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Upload Logo
+        function uploadLogo(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('mainLogo').src = e.target.result;
+                    localStorage.setItem('prodiLogo', e.target.result);
+                    alert('Logo berhasil diupload!');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Upload Photo
+        function uploadPhoto(input, photoId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const photoElement = document.getElementById(photoId);
+                    photoElement.classList.remove('placeholder');
+                    
+                    const existingImg = photoElement.querySelector('img');
+                    if (existingImg) {
+                        existingImg.remove();
+                    }
+                    
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    photoElement.insertBefore(img, photoElement.querySelector('.photo-upload, .photo-upload-table'));
+                    
+                    localStorage.setItem(photoId, e.target.result);
+                    alert('Foto berhasil diupload!');
+                };
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Load saved photos on page load
+        window.onload = function() {
+            // Load logo
+            const savedLogo = localStorage.getItem('prodiLogo');
+            if (savedLogo) {
+                document.getElementById('mainLogo').src = savedLogo;
+            }
+
+            // Load lecturer photos - Card view
+            const cardPhotos = ['dosen1-photo', 'dosen2-photo', 'dosen3-photo', 'dosen4-photo', 'dosen5-photo'];
+            
+            cardPhotos.forEach(photoId => {
+                const savedPhoto = localStorage.getItem(photoId);
+                if (savedPhoto) {
+                    const photoElement = document.getElementById(photoId);
+                    photoElement.classList.remove('placeholder');
+                    
+                    const existingImg = photoElement.querySelector('img');
+                    if (existingImg) {
+                        existingImg.remove();
+                    }
+                    
+                    const img = document.createElement('img');
+                    img.src = savedPhoto;
+                    photoElement.insertBefore(img, photoElement.querySelector('.photo-upload'));
+                }
+            });
+
+            // Load lecturer photos - Table view
+            const tablePhotos = ['table-dosen1-photo', 'table-dosen2-photo', 'table-dosen3-photo', 'table-dosen4-photo', 'table-dosen5-photo'];
+            
+            tablePhotos.forEach(photoId => {
+                const savedPhoto = localStorage.getItem(photoId);
+                if (savedPhoto) {
+                    const photoElement = document.getElementById(photoId);
+                    photoElement.classList.remove('placeholder');
+                    
+                    const existingImg = photoElement.querySelector('img');
+                    if (existingImg) {
+                        existingImg.remove();
+                    }
+                    
+                    const img = document.createElement('img');
+                    img.src = savedPhoto;
+                    photoElement.insertBefore(img, photoElement.querySelector('.photo-upload-table'));
+                }
+            });
+        };
+
+        // Modal Functions
+        function openAdminModal() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('adminModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Navigation and Page Display
+        document.querySelectorAll('nav a, .dropdown-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#') && href !== '#') {
+                    e.preventDefault();
+                    
+                    // Hide all pages
+                    document.querySelectorAll('.page-content').forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    const targetPage = document.querySelector(href);
+                    if (targetPage) {
+                        targetPage.classList.add('active');
+                        window.scrollTo(0, 0);
+                    }
+                    
+                    // Update active menu
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.closest('a')?.classList.add('active') || this.classList.add('active');
+                    
+                    // Close mobile menu
+                    const navMenu = document.getElementById('navMenu');
+                    if (navMenu.classList.contains('show')) {
+                        navMenu.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('show');
+        });
+
+        // Mobile dropdown toggle
+        const dropdownItems = document.querySelectorAll('nav li:has(.dropdown-menu)');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    const dropdown = this.querySelector('.dropdown-menu');
+                    if (dropdown) {
+                        e.preventDefault();
+                        dropdown.classList.toggle('show');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
